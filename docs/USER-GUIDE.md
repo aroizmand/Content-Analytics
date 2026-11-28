@@ -96,7 +96,7 @@ The app shows progress and pace on the Overview and in the game's quests. When y
 ## First data refresh
 
 1. Connect the accounts you want to use.
-2. Select **Refresh data** from the dashboard. The initial import can take several minutes.
+2. Select **Refresh data** from the dashboard. The first import loads 90 days of history and, with AI insights on, reads every existing post, so it can take 30–40 minutes. Later refreshes usually take 3–10 minutes.
 3. Some older Instagram metrics may not be available because Meta limits the history it provides. Daily snapshots begin after the app is connected.
 4. A sync failure appears in the dashboard and in `%LOCALAPPDATA%\content-analytics\logs`.
 
