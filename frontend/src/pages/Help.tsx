@@ -176,7 +176,7 @@ export default function Help({ go }: { go: (tab: string) => void }) {
             <button className="setup-link inline" onClick={() => go("settings/goals")}>Set your goals</button> <span className="help-muted">(followers, subscribers, watch hours…)</span>
           </Check>
         </ul>
-        <p>Once YouTube or Instagram is connected, click <b>⟳ Refresh data</b> at the top of the screen. The first import takes a few minutes. After that, the app refreshes on its own three times a day while your computer is on.</p>
+        <p>Once YouTube or Instagram is connected, click <b>⟳ Refresh data</b> at the top of the screen. The <b>first</b> import loads 90 days of history and, if AI insights are on, reads all your existing posts, so it can take <b>30–40 minutes</b>. That's normal, so leave the app open and let it finish. After that, the app refreshes on its own three times a day while your computer is on.</p>
       </Panel>
     </>,
 
@@ -265,7 +265,7 @@ export default function Help({ go }: { go: (tab: string) => void }) {
     using: <Panel title="Using the dashboard">
       <ul className="help-list">
         <li><b>Pro and Game.</b> The switch at the top changes the style. <b>Pro</b> is a classic business dashboard. <b>Game</b> shows the same numbers as a character with levels, stats and loot. Use whichever you like.</li>
-        <li><b>⟳ Refresh data</b> pulls the latest numbers now. It takes a few minutes. The app also refreshes by itself at 8:00, 14:00 and 20:00 while the computer is on.</li>
+        <li><b>⟳ Refresh data</b> pulls the latest numbers now. It usually takes 3–10 minutes (the very first sync takes longer). The app also refreshes by itself at 8:00, 14:00 and 20:00 while the computer is on.</li>
         <li><b>Data delays.</b> YouTube's numbers arrive 2–3 days late and Instagram's up to 2 days late. That's normal, because it's how Google and Meta release them.</li>
         <li><b>Lifetime views.</b> Older posts have had more time to collect views. To compare fairly, look at views after 1, 7 and 30 days in a post's details.</li>
         <li><b>Small numbers.</b> With fewer than about 8 posts of a kind, a pattern is a hint, not a rule.</li>

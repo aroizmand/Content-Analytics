@@ -159,7 +159,7 @@ function RefreshButton() {
   const secs = state?.started ? Math.round((Date.now() - +new Date(state.started)) / 1000) : 0;
   return (
     <button className="chip" style={{ cursor: state?.running ? "progress" : "pointer", background: "transparent" }}
-      disabled={state?.running} title="Pull fresh data from YouTube + Instagram now (takes 3–8 min)"
+      disabled={state?.running} title="Pull fresh data from YouTube + Instagram now (usually 3–10 min; the very first sync can take 30–40 min)"
       onClick={async () => setState(await postJSON("/api/refresh", {}))}>
       {state?.running ? <span className="pulse">⟳ Syncing… <b>{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}</b></span>
         : <>⟳ <b>Refresh data</b></>}
