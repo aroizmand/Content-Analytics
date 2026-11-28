@@ -159,9 +159,6 @@ ENV/
 env.bak/
 venv.bak/
 
-# Conda environments
-conda-meta/
-
 # Spyder project settings
 .spyderproject
 .spyproject
@@ -221,3 +218,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- project-specific ---
+secrets/
+client_secret*.json
+*_token.json
+*.db
+*.db-wal
+*.db-shm
+/data/
+.env
+node_modules/
+
+# Dashboard build output
+frontend/dist/
+*.tsbuildinfo
+
+# Packaged app (packaging/build.ps1)
+!packaging/shifu.spec
+release/
