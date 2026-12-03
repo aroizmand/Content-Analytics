@@ -84,8 +84,28 @@ def open_window() -> None:
     edge = find_edge()
     if edge:
         subprocess.Popen([edge, f"--app={URL}", "--window-size=1440,960"], creationflags=DETACHED, close_fds=True)
+        brand_window()
     else:
         webbrowser.open(URL)
+
+
+def app_icon() -> Path:
+    """The .ico shipped with the app (bundled under assets/ in the packaged build)."""
+    return REPO_ROOT / ("assets" if FROZEN else "scheduler") / "hq.ico"
+
+
+def brand_window() -> None:
+    """Make the Edge app window show as Content Analytics (own taskbar icon and group), not Edge."""
+    try:
+        from backend import winbrand
+
+        relaunch = (subprocess.list2cmdline([sys.executable]) if FROZEN else
+                    subprocess.list2cmdline([str(Path(sys.executable).with_name("pythonw.exe")),
+                                             str(REPO_ROOT / "scheduler" / "open_hq.pyw")]))
+        winbrand.brand_app_window(relaunch, str(app_icon()), (APP_NAME, f"localhost:{PORT}", f"127.0.0.1:{PORT}"),
+                                  APP_NAME)
+    except Exception:
+        pass  # cosmetic only: the window works either way
 
 
 # ---------------------------------------------------------------- scheduled sync

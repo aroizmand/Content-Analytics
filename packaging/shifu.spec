@@ -13,6 +13,7 @@ datas = [
     (str(ROOT / "frontend" / "dist"), "frontend/dist"),
     (str(ROOT / "backend" / "app" / "schema.sql"), "backend/app"),
     (str(ROOT / "backend" / "app" / "views.sql"), "backend/app"),
+    (str(ROOT / "scheduler" / "hq.ico"), "assets"),               # window/taskbar icon (backend/winbrand.py)
 ]
 datas += collect_data_files("googleapiclient")      # API discovery documents
 datas += copy_metadata("keyring")                   # keyring finds its backends via entry points

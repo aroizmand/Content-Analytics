@@ -34,8 +34,10 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 Source: "{#BundleDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{userprograms}\Content Analytics"; Filename: "{app}\ContentAnalytics.exe"
-Name: "{userdesktop}\Content Analytics"; Filename: "{app}\ContentAnalytics.exe"; Tasks: desktopicon
+; AppUserModelID must match backend/winbrand.py AUMID: the app's Edge window carries the same ID,
+; so the taskbar groups it under these shortcuts and shows the app icon instead of Edge's.
+Name: "{userprograms}\Content Analytics"; Filename: "{app}\ContentAnalytics.exe"; AppUserModelID: "ContentAnalytics.App"
+Name: "{userdesktop}\Content Analytics"; Filename: "{app}\ContentAnalytics.exe"; Tasks: desktopicon; AppUserModelID: "ContentAnalytics.App"
 
 [Run]
 ; Background server at sign-in + data sync 3x a day (per-user scheduled tasks).
