@@ -71,3 +71,20 @@ def test_partial_debriefs_are_not_auto_imported(db):
     db.commit()
     assert x.import_from_debrief(db) == 0
     assert x.import_from_debrief(db, "2026-11") == 1  # but can be imported on request
+
+
+def test_partial_debrief_is_replaced_once_the_month_is_over(db, monkeypatch):
+    """A mid-month debrief (Generate button) must not block the full-month one the daily job writes."""
+    from backend.app import ai_review
+
+    calls = []
+    monkeypatch.setattr(ai_review, "get_secret", lambda name: "key")
+    monkeypatch.setattr(ai_review, "_call", lambda *a, **k: calls.append(a) or {"grade": "B", "actions": []})
+    db.execute("INSERT INTO ai_reviews (month, review, partial) VALUES ('2020-01', '{}', 1)")
+    db.commit()
+
+    assert "written" in ai_review.write_review("2020-01")
+    assert len(calls) == 1
+    assert db.execute("SELECT partial FROM ai_reviews WHERE month='2020-01'").fetchone()[0] == 0
+    assert "already exists" in ai_review.write_review("2020-01")  # a complete one is kept
+    assert len(calls) == 1

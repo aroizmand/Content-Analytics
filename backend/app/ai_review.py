@@ -237,7 +237,8 @@ def write_review(month: str | None = None, force: bool = False) -> str:
         return "skipped (no Anthropic API key configured)"
     month = month or (date.today().replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
     with connect() as c:
-        if not force and c.execute("SELECT 1 FROM ai_reviews WHERE month=?", (month,)).fetchone():
+        # A debrief generated mid-month (partial=1) doesn't count: once the month is over, replace it.
+        if not force and c.execute("SELECT 1 FROM ai_reviews WHERE month=? AND partial=0", (month,)).fetchone():
             return f"debrief {month} already exists"
         data = build_review_input(c, month)
     partial = month == date.today().strftime("%Y-%m")
